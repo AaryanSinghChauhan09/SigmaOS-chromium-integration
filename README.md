@@ -1,6 +1,6 @@
-# SigmaOS-omarchy-chromium
+# SigmaOS-chromium-integration
 
-Omarchy chromium component for SigmaOS
+SigmaOS chromium component for SigmaOS
 
 - **Category:** Developer Tools
 - **Engine:** common_lib
