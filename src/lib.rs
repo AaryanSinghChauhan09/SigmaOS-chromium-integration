@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! SigmaOS-omarchy-chromium — Chromium-family browser manager.
+//! SigmaOS-sigmaos-chromium — Chromium-family browser manager.
 //!
 //! Detects installed Chromium browsers, manages profiles, builds launch
 //! command lines (URL, incognito, flags), and tracks the default browser.
@@ -55,7 +55,7 @@ impl fmt::Display for BrowserError {
 }
 impl std::error::Error for BrowserError {}
 
-/// Privacy/UX flags Omarchy applies by default.
+/// Privacy/UX flags SigmaOS applies by default.
 pub const DEFAULT_FLAGS: &[&str] = &[
     "--no-first-run",
     "--no-default-browser-check",
@@ -65,13 +65,13 @@ pub const DEFAULT_FLAGS: &[&str] = &[
     "--enable-features=WaylandWindowDecorations",
 ];
 
-pub struct OmarchyChromium {
+pub struct SigmaOSChromium {
     browsers: BTreeMap<String, Browser>,
     default_browser: Option<String>,
     extra_flags: Vec<String>,
 }
 
-impl OmarchyChromium {
+impl SigmaOSChromium {
     pub fn new() -> Self {
         Self { browsers: BTreeMap::new(), default_browser: None, extra_flags: Vec::new() }
     }
@@ -207,7 +207,7 @@ impl OmarchyChromium {
     }
 }
 
-impl Default for OmarchyChromium {
+impl Default for SigmaOSChromium {
     fn default() -> Self { Self::new() }
 }
 
@@ -229,7 +229,7 @@ mod tests {
 
     #[test]
     fn register_and_default() {
-        let mut m = OmarchyChromium::new();
+        let mut m = SigmaOSChromium::new();
         m.register(browser("chromium", "/usr/bin/chromium")).unwrap();
         m.register(browser("firefox", "/usr/bin/firefox")).unwrap();
         assert_eq!(m.count(), 2);
@@ -243,7 +243,7 @@ mod tests {
 
     #[test]
     fn launch_args_basic() {
-        let mut m = OmarchyChromium::new();
+        let mut m = SigmaOSChromium::new();
         m.register(browser("chromium", "/usr/bin/chromium")).unwrap();
         let args = m.launch_args("chromium", Some("https://example.com"), None, false).unwrap();
         assert_eq!(args[0], "/usr/bin/chromium");
@@ -254,7 +254,7 @@ mod tests {
 
     #[test]
     fn launch_args_profile_and_incognito() {
-        let mut m = OmarchyChromium::new();
+        let mut m = SigmaOSChromium::new();
         m.register(browser("chromium", "/usr/bin/chromium")).unwrap();
         let args = m.launch_args("chromium", None, Some("Work"), true).unwrap();
         assert!(args.iter().any(|a| a == "--incognito"));
@@ -264,7 +264,7 @@ mod tests {
 
     #[test]
     fn open_url_uses_default() {
-        let mut m = OmarchyChromium::new();
+        let mut m = SigmaOSChromium::new();
         m.register(browser("a", "/usr/bin/a")).unwrap();
         m.register(browser("b", "/usr/bin/b")).unwrap();
         m.set_default("b").unwrap();
@@ -275,7 +275,7 @@ mod tests {
 
     #[test]
     fn extra_flags() {
-        let mut m = OmarchyChromium::new();
+        let mut m = SigmaOSChromium::new();
         m.register(browser("c", "/usr/bin/c")).unwrap();
         m.add_flag("--force-dark-mode");
         let args = m.launch_args("c", None, None, false).unwrap();
@@ -284,14 +284,14 @@ mod tests {
 
     #[test]
     fn detect_runs() {
-        let found = OmarchyChromium::detect();
+        let found = SigmaOSChromium::detect();
         // on this system chromium/firefox may or may not exist; just ensure no panic
         for b in &found { assert!(!b.id.is_empty()); }
     }
 
     #[test]
     fn status() {
-        let mut m = OmarchyChromium::new();
+        let mut m = SigmaOSChromium::new();
         assert!(m.status_line().contains("0 browsers"));
         m.register(browser("c", "/usr/bin/c")).unwrap();
         assert!(m.status_line().contains("default=c"));

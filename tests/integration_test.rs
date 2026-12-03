@@ -1,8 +1,8 @@
-// Integration test for SigmaOS-omarchy-chromium
+// Integration test for SigmaOS-sigmaos-chromium
 // Verifies the crate builds and links as a dependency.
 #![allow(unused_imports)]
 
-use omarchy_chromium as _;
+use sigmaos_chromium as _;
 
 #[test]
 fn crate_links_and_runs() {

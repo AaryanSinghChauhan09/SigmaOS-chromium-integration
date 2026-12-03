@@ -1,25 +1,25 @@
-//! SigmaOS-omarchy-chromium — browser manager CLI.
+//! SigmaOS-sigmaos-chromium — browser manager CLI.
 //!
 //! Usage:
-//!   omarchy-chromium detect          (scan PATH for browsers)
-//!   omarchy-chromium list
-//!   omarchy-chromium default [id]
-//!   omarchy-chromium open <url> [--private] [--browser <id>]
-//!   omarchy-chromium profiles <id>
-//!   omarchy-chromium args <id> [url] [--private] [--profile <name>]
-//!   omarchy-chromium flag <flag>     (add extra flag)
+//!   sigmaos-chromium detect          (scan PATH for browsers)
+//!   sigmaos-chromium list
+//!   sigmaos-chromium default [id]
+//!   sigmaos-chromium open <url> [--private] [--browser <id>]
+//!   sigmaos-chromium profiles <id>
+//!   sigmaos-chromium args <id> [url] [--private] [--profile <name>]
+//!   sigmaos-chromium flag <flag>     (add extra flag)
 
-use omarchy_chromium::{Browser, OmarchyChromium, Profile};
+use sigmaos_chromium::{Browser, SigmaOSChromium, Profile};
 use std::process::exit;
 
-fn seed() -> OmarchyChromium {
-    let mut m = OmarchyChromium::new();
-    let mut detected = OmarchyChromium::detect();
+fn seed() -> SigmaOSChromium {
+    let mut m = SigmaOSChromium::new();
+    let mut detected = SigmaOSChromium::detect();
     if detected.is_empty() {
         // demo fallback
         detected.push(Browser {
             id: "chromium".into(), name: "Chromium".into(),
-            kind: omarchy_chromium::BrowserKind::Chromium,
+            kind: sigmaos_chromium::BrowserKind::Chromium,
             binary: "/usr/bin/chromium".into(),
             profiles: vec![Profile { name: "Default".into(), path: "~/.config/chromium/Default".into(), guest: false }],
             default_profile: "Default".into(),
@@ -30,14 +30,14 @@ fn seed() -> OmarchyChromium {
 }
 
 fn usage() -> ! {
-    eprintln!("usage: omarchy-chromium <detect|list|default|open|profiles|args|flag> [args]");
+    eprintln!("usage: sigmaos-chromium <detect|list|default|open|profiles|args|flag> [args]");
     exit(2);
 }
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.is_empty() { usage(); }
-    let state = OmarchyChromium::state_path();
+    let state = SigmaOSChromium::state_path();
     let mut m = seed();
     m.load_state(&state);
     let cmd = args[0].as_str();
@@ -45,7 +45,7 @@ fn main() {
 
     let result: Result<(), String> = (|| -> Result<(), String> { match cmd {
         "detect" => {
-            let found = OmarchyChromium::detect();
+            let found = SigmaOSChromium::detect();
             for b in &found { println!("{} ({}) -> {}", b.name, b.kind.label(), b.binary.display()); }
             println!("{} detected", found.len());
             Ok(())
@@ -102,8 +102,8 @@ fn main() {
 
     match result {
         Ok(()) => {
-            if let Err(e) = m.save_state(&state) { eprintln!("omarchy-chromium: warn: save: {e}"); }
+            if let Err(e) = m.save_state(&state) { eprintln!("sigmaos-chromium: warn: save: {e}"); }
         }
-        Err(e) => { eprintln!("omarchy-chromium: {e}"); exit(1); }
+        Err(e) => { eprintln!("sigmaos-chromium: {e}"); exit(1); }
     }
 }
