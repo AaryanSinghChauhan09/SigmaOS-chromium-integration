@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-omarchy-chromium — Chromium-family browser manager.
 //!
 //! Detects installed Chromium browsers, manages profiles, builds launch
