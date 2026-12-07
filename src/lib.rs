@@ -9,6 +9,12 @@ use std::collections::BTreeMap;
 use std::fmt;
 use std::path::{Path, PathBuf};
 
+fn home_dir() -> PathBuf {
+    std::env::var_os("HOME")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("/tmp"))
+}
+
 #[derive(
     Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize,
 )]
@@ -228,7 +234,7 @@ impl SigmaOSChromium {
                     binary: path,
                     profiles: vec![Profile {
                         name: "Default".into(),
-                        path: PathBuf::from("~/.config/chromium/Default"),
+                        path: home_dir().join(".config/chromium/Default"),
                         guest: false,
                     }],
                     default_profile: "Default".into(),
@@ -305,8 +311,13 @@ impl SigmaOSChromium {
         if let Ok(p) = std::env::var("SIGMAOS_BROWSER_FILE") {
             return std::path::PathBuf::from(p);
         }
-        let home = std::env::var("HOME").unwrap_or_else(|_| "/tmp".into());
-        std::path::PathBuf::from(home).join(".local/share/sigmaos/browser.json")
+        let home = std::env::var("XDG_DATA_HOME").unwrap_or_else(|_| {
+            format!(
+                "{}/.local/share",
+                std::env::var("HOME").unwrap_or_else(|_| "/tmp".into())
+            )
+        });
+        std::path::PathBuf::from(home).join("sigmaos/browser.json")
     }
 
     pub fn status_line(&self) -> String {
