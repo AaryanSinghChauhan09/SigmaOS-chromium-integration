@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-chromium — browser manager CLI.
 //!
 //! Usage:
