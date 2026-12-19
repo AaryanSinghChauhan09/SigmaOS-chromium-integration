@@ -1,6 +1,6 @@
 ---
 name: sigmaos-chromium-integration-maintenance
-description: Maintain SigmaOS-chromium-integration (system): Chromium browser integration manager
+description: "Maintain SigmaOS-chromium-integration (system): Chromium browser integration manager"
 ---
 
 # SigmaOS-chromium-integration Maintenance & Parity Skill
