@@ -62,3 +62,16 @@ Architectural and reliability patterns inspired by mature open-source components
 1. Enforce zero-CDN offline-first bundling, strict CSP, and WASI/origin capability sandboxing (Servo/Wasmtime pattern).
 2. Add typed request/response schema validation, backpressure limits, and graceful cancellation tests.
 3. Verify end-to-end API contracts against dependent SigmaOS web/app components.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Implemented`
+- **Next milestone:** xsettings/portal default-browser integration
+- **Test evidence:** cargo test --offline: 7 lib + 1 integration pass; browser manager (PATH detect, profiles, launch flags, default) with JSON persistence of default+flags+profile prefs + working CLI
+- Declared next milestone: xsettings/portal default-browser integration
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
