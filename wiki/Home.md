@@ -4,7 +4,7 @@ Chromium browser integration manager
 
 ## Overview
 
-`SigmaOS-chromium-integration` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-chromium-integration` — Chromium browser integration manager. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
