@@ -4,7 +4,7 @@ Chromium browser integration manager
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-chromium-integration`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
